@@ -1,0 +1,6 @@
+.dev/
+.claude/
+dist/
+notes/
+brand/
+*.log

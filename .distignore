@@ -1,0 +1,13 @@
+.dev
+.claude
+.git
+.github
+.gitignore
+.distignore
+.wordpress-org
+brand
+bin
+dist
+notes
+README.md
+*.log

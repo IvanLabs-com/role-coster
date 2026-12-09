@@ -1,0 +1,1005 @@
+.rolecoster .nav-tab-wrapper {
+	margin-bottom: 16px;
+}
+
+.rolecoster-table {
+	max-width: 1100px;
+}
+
+.rolecoster-tag {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 1px 8px;
+	border-radius: 10px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.6;
+	vertical-align: middle;
+}
+
+.rolecoster-tag--lock {
+	margin-left: 0;
+	background: #fcf0f1;
+	color: #b32d2e;
+}
+
+.rolecoster-tag--high {
+	margin-left: 0;
+	background: #fcf3e6;
+	color: #b45f06;
+}
+
+.rolecoster-tag--ok {
+	margin-left: 0;
+	background: #edfaef;
+	color: #005c12;
+}
+
+.rolecoster-risknote {
+	max-width: 1068px;
+	margin: 12px 0 16px;
+	padding: 12px 16px;
+	border-left: 4px solid #dba617;
+	background: #fff;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.rolecoster-risknote ul {
+	margin: 6px 0 6px 18px;
+	list-style: disc;
+}
+
+.rolecoster-risknote p {
+	margin: 0;
+}
+
+.rolecoster-tester {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin: 12px 0 16px;
+}
+
+.rolecoster-verdicts {
+	max-width: 900px;
+}
+
+.rolecoster-verdicts caption {
+	padding: 0 0 8px;
+	font-weight: 600;
+	text-align: left;
+}
+
+.rolecoster-verdicts th {
+	width: 90px;
+}
+
+.rolecoster-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	gap: 20px;
+	max-width: 1200px;
+	margin-top: 8px;
+}
+
+.rolecoster-card {
+	padding: 20px 24px;
+	border: 1px solid #c3c4c7;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.rolecoster-card h2 {
+	margin-top: 0;
+}
+
+.rolecoster-card--about {
+	border-color: #c5d9ed;
+	background: linear-gradient(180deg, #f6f9fc, #fff);
+}
+
+.rolecoster-chip {
+	display: inline-block;
+	margin: 0 4px 4px 0;
+	padding: 1px 8px;
+	border: 1px solid #c3c4c7;
+	border-radius: 3px;
+	background: #fff;
+	text-decoration: none;
+}
+
+.rolecoster-group {
+	margin: 0 0 16px;
+	padding: 12px 16px;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+.rolecoster-group legend {
+	padding: 0 6px;
+	font-weight: 600;
+}
+
+.rolecoster-caps {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+	gap: 4px 16px;
+}
+
+.rolecoster-caps code {
+	background: none;
+	padding: 0;
+}
+
+.rolecoster-locked {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+/* WordPress sets fieldset label margins with !important, so this has to as well. */
+.rolecoster .form-table td fieldset label.rolecoster-inline {
+	margin-right: 20px !important;
+}
+
+.rolecoster-picker {
+	position: relative;
+	max-width: 25em;
+}
+
+.rolecoster-picked {
+	margin: 0 0 8px;
+}
+
+.rolecoster-picked li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin: 0 0 4px;
+	padding: 4px 8px;
+	border: 1px solid #c3c4c7;
+	border-radius: 3px;
+	background: #fff;
+}
+
+/* Three classes deep to win over WordPress's own .wp-core-ui .button-link. */
+.rolecoster .rolecoster-picked .rolecoster-remove {
+	padding: 0 4px;
+	color: #b32d2e;
+	font-size: 18px;
+	line-height: 1;
+	text-decoration: none;
+}
+
+.rolecoster-results {
+	position: absolute;
+	z-index: 10;
+	right: 0;
+	left: 0;
+	margin: 2px 0 0;
+	border: 1px solid #8c8f94;
+	background: #fff;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.rolecoster-results li {
+	margin: 0;
+}
+
+.rolecoster .rolecoster-results .button-link,
+.rolecoster .rolecoster-results .rolecoster-empty {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 8px 10px;
+	color: #1d2327;
+	text-align: left;
+	text-decoration: none;
+}
+
+.rolecoster .rolecoster-results .button-link:hover,
+.rolecoster .rolecoster-results .button-link:focus {
+	background: #f0f6fc;
+	color: #135e96;
+}
+
+.rolecoster .rolecoster-results .button-link:disabled {
+	background: none;
+	color: #a7aaad;
+	cursor: default;
+}
+
+/* ---------- Role screen: capability list + guide sidebar ---------- */
+
+.rolecoster-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 380px;
+	gap: 24px;
+	align-items: start;
+}
+
+.rolecoster-main {
+	min-width: 0;
+}
+
+.rolecoster-main > h2:first-child {
+	margin-top: 0;
+}
+
+.rolecoster-group legend svg,
+.rolecoster-group h2 svg {
+	margin-right: 6px;
+	color: #2271b1;
+	vertical-align: -3px;
+}
+
+.rolecoster-cap {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	margin: 0 -6px;
+	padding: 2px 6px;
+	border-radius: 4px;
+}
+
+.rolecoster-cap label {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.rolecoster-cap.is-active {
+	background: #f0f6fc;
+	box-shadow: inset 0 0 0 1px #c5d9ed;
+}
+
+/* The small "i" after each capability. Tinted for the risky ones. */
+.rolecoster-info {
+	position: relative;
+	flex: none;
+	display: inline-block;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	color: #a7aaad;
+	cursor: pointer;
+}
+
+.rolecoster-info::before {
+	content: "";
+	position: absolute;
+	inset: 4px;
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 3a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM7 7.5h2V12H7z'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 3a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM7 7.5h2V12H7z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.rolecoster-info--high {
+	color: #d9730d;
+}
+
+.rolecoster-info--critical {
+	color: #d63638;
+}
+
+.rolecoster-info:hover,
+.rolecoster-info[aria-pressed="true"] {
+	background: #dfeaf5;
+	color: #135e96;
+}
+
+.rolecoster-info:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 1px;
+}
+
+.rolecoster-info--static {
+	width: 18px;
+	height: 18px;
+	color: #2271b1;
+	cursor: default;
+	vertical-align: -4px;
+}
+
+.rolecoster-info--static::before {
+	inset: 1px;
+}
+
+/* The sidebar. */
+.rolecoster-help {
+	position: sticky;
+	top: 46px;
+	max-height: calc(100vh - 62px);
+	overflow-y: auto;
+	border: 1px solid #c3c4c7;
+	border-radius: 8px;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.rolecoster-help__body {
+	padding: 20px;
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+.rolecoster-help__body p {
+	margin: 0 0 10px;
+}
+
+.rolecoster-help__close {
+	display: none;
+}
+
+/* Extra class weight to win over WordPress's .wp-core-ui .button-link reset. */
+.rolecoster .rolecoster-help .rolecoster-help__back {
+	display: inline-block;
+	margin-bottom: 16px;
+	font-size: 12px;
+}
+
+.rolecoster-help__head {
+	display: flex;
+	gap: 14px;
+	align-items: flex-start;
+	margin-bottom: 12px;
+}
+
+.rolecoster-help__group {
+	display: block;
+	color: #646970;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.rolecoster-help__title {
+	margin: 2px 0 4px;
+	font-size: 17px;
+	line-height: 1.3;
+}
+
+.rolecoster-help__code {
+	padding: 1px 6px;
+	border-radius: 3px;
+	background: #f0f0f1;
+	font-size: 12px;
+}
+
+.rolecoster-help__section {
+	margin-top: 18px;
+}
+
+.rolecoster-help__section h4 {
+	margin: 0 0 6px;
+	color: #646970;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+/* Rounded icon tile. */
+.rolecoster-tile {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	border-radius: 12px;
+	background: #f0f6fc;
+	color: #2271b1;
+}
+
+.rolecoster-tile--high {
+	background: #fcf3e6;
+	color: #b45f06;
+}
+
+.rolecoster-tile--critical {
+	background: #fcf0f1;
+	color: #b32d2e;
+}
+
+.rolecoster-tile--unknown {
+	background: #f0f0f1;
+	color: #50575e;
+}
+
+/* "Author has this capability" line. */
+.rolecoster-state {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0 0 14px !important;
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 12px;
+}
+
+.rolecoster-state__dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #a7aaad;
+}
+
+.rolecoster-state.is-on {
+	background: #edfaef;
+	color: #005c12;
+}
+
+.rolecoster-state.is-on .rolecoster-state__dot {
+	background: #00a32a;
+}
+
+/* Risk gauge. */
+.rolecoster-risk {
+	display: flex;
+	gap: 14px;
+	align-items: center;
+	padding: 12px 14px;
+	border-radius: 8px;
+	background: #f6f7f7;
+}
+
+.rolecoster-risk strong {
+	display: block;
+	font-size: 14px;
+}
+
+.rolecoster-risk span {
+	display: block;
+	color: #50575e;
+	font-size: 12px;
+	line-height: 1.45;
+}
+
+.rolecoster-risk--low strong {
+	color: #007017;
+}
+
+.rolecoster-risk--medium strong {
+	color: #8a6500;
+}
+
+.rolecoster-risk--high strong {
+	color: #b45f06;
+}
+
+.rolecoster-risk--critical strong {
+	color: #b32d2e;
+}
+
+.rolecoster-gauge {
+	flex: none;
+	width: 124px;
+	height: auto;
+}
+
+.rolecoster-gauge__segment {
+	fill: none;
+	stroke-width: 15;
+	opacity: 0.22;
+	transition: opacity 0.25s;
+}
+
+.rolecoster-gauge__segment.is-on {
+	opacity: 1;
+}
+
+.rolecoster-gauge__segment--low {
+	stroke: #00a32a;
+}
+
+.rolecoster-gauge__segment--medium {
+	stroke: #dba617;
+}
+
+.rolecoster-gauge__segment--high {
+	stroke: #e07b1a;
+}
+
+.rolecoster-gauge__segment--critical {
+	stroke: #d63638;
+}
+
+.rolecoster-gauge__needle {
+	fill: #1d2327;
+	transform-origin: 100px 100px;
+	transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.rolecoster-gauge__hub {
+	fill: #1d2327;
+}
+
+.rolecoster-gauge__unknown {
+	display: none;
+	fill: #646970;
+	font-size: 44px;
+	font-weight: 600;
+}
+
+.rolecoster-gauge[data-risk="unknown"] .rolecoster-gauge__segment {
+	stroke: #a7aaad;
+	opacity: 0.4;
+}
+
+.rolecoster-gauge[data-risk="unknown"] .rolecoster-gauge__needle,
+.rolecoster-gauge[data-risk="unknown"] .rolecoster-gauge__hub {
+	display: none;
+}
+
+.rolecoster-gauge[data-risk="unknown"] .rolecoster-gauge__unknown {
+	display: block;
+}
+
+/* "With this, someone can" list. */
+.rolecoster-checks {
+	margin: 0;
+}
+
+.rolecoster-checks li {
+	display: flex;
+	gap: 8px;
+	margin: 0 0 6px;
+}
+
+.rolecoster-checks svg {
+	flex: none;
+	margin-top: 1px;
+	color: #00a32a;
+}
+
+/* "Keep in mind" callout. */
+.rolecoster-caution {
+	display: flex;
+	gap: 10px;
+	margin-top: 18px;
+	padding: 12px 14px;
+	border-left: 4px solid #dba617;
+	border-radius: 4px;
+	background: #fcf9e8;
+}
+
+.rolecoster-caution svg {
+	flex: none;
+	color: #996800;
+}
+
+.rolecoster-caution p {
+	margin: 2px 0 0;
+}
+
+.rolecoster-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.rolecoster-chip-static {
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: #f0f0f1;
+	font-size: 12px;
+}
+
+.rolecoster-related {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	width: 100%;
+	padding: 7px 10px;
+	border: 1px solid #c3c4c7;
+	border-radius: 6px;
+	background: #fff;
+	text-align: left;
+	cursor: pointer;
+}
+
+.rolecoster-related code {
+	padding: 0;
+	background: none;
+	color: #135e96;
+	font-size: 12px;
+}
+
+.rolecoster-related span {
+	color: #50575e;
+	font-size: 12px;
+}
+
+.rolecoster-related:hover,
+.rolecoster-related:focus-visible {
+	border-color: #2271b1;
+	background: #f0f6fc;
+	outline: none;
+}
+
+/* Intro: user -> role -> capabilities. */
+.rolecoster-flow {
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	gap: 6px;
+	margin: 16px 0 18px;
+	padding: 16px 8px;
+	border-radius: 8px;
+	background: linear-gradient(180deg, #f6f9fc, #fff);
+}
+
+.rolecoster-flow__step {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	width: 84px;
+	text-align: center;
+}
+
+.rolecoster-flow__label {
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.rolecoster-flow__arrow {
+	margin-top: 13px;
+	color: #a7aaad;
+}
+
+.rolecoster-legend {
+	margin: 0;
+}
+
+.rolecoster-legend li {
+	display: flex;
+	gap: 10px;
+	margin: 0 0 8px;
+}
+
+.rolecoster-legend strong {
+	display: block;
+}
+
+.rolecoster-legend__text {
+	display: block;
+	color: #50575e;
+	font-size: 12px;
+}
+
+.rolecoster-dot {
+	flex: none;
+	width: 10px;
+	height: 10px;
+	margin-top: 5px;
+	border-radius: 50%;
+}
+
+.rolecoster-dot--low {
+	background: #00a32a;
+}
+
+.rolecoster-dot--medium {
+	background: #dba617;
+}
+
+.rolecoster-dot--high {
+	background: #e07b1a;
+}
+
+.rolecoster-dot--critical {
+	background: #d63638;
+}
+
+.rolecoster-hint {
+	margin: 18px 0 0 !important;
+	padding: 10px 12px;
+	border-radius: 6px;
+	background: #f0f6fc;
+	font-size: 12px;
+}
+
+/* ---------- Search toolbar, rename form, Capabilities tab ---------- */
+
+.rolecoster-actions {
+	margin-top: 4px;
+	color: #a7aaad;
+	font-size: 12px;
+}
+
+.rolecoster-rename {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 20px;
+	padding: 12px 16px;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+.rolecoster-rename label {
+	font-weight: 600;
+}
+
+.rolecoster-rename__slug {
+	color: #646970;
+}
+
+.rolecoster-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 14px;
+	margin: 0 0 16px;
+}
+
+.rolecoster-toolbar input[type="search"] {
+	flex: 1 1 260px;
+	max-width: 420px;
+	min-height: 34px;
+}
+
+.rolecoster-filters {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.rolecoster-filter {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 30px;
+	padding: 0 12px;
+	border: 1px solid #c3c4c7;
+	border-radius: 999px;
+	background: #fff;
+	color: #2c3338;
+	font-size: 12px;
+	cursor: pointer;
+}
+
+.rolecoster-filter .rolecoster-dot {
+	margin-top: 0;
+	width: 8px;
+	height: 8px;
+}
+
+.rolecoster-filter:hover {
+	border-color: #2271b1;
+}
+
+.rolecoster-filter.is-on {
+	border-color: #2271b1;
+	background: #2271b1;
+	color: #fff;
+}
+
+.rolecoster-filter:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.rolecoster-count {
+	color: #646970;
+	font-size: 12px;
+}
+
+.rolecoster-none {
+	padding: 24px;
+	border: 1px dashed #c3c4c7;
+	border-radius: 8px;
+	background: #fff;
+	color: #50575e;
+	text-align: center;
+}
+
+/* The [hidden] attribute must beat the display rules above. */
+.rolecoster [hidden] {
+	display: none !important;
+}
+
+.rolecoster-ref-group {
+	padding: 0;
+	border: 1px solid #c3c4c7;
+	border-radius: 8px;
+	background: #fff;
+	overflow: hidden;
+}
+
+.rolecoster-ref-group h2 {
+	margin: 0;
+	padding: 12px 16px;
+	border-bottom: 1px solid #dcdcde;
+	background: #f6f7f7;
+	font-size: 14px;
+}
+
+.rolecoster-ref-group__count {
+	margin-left: 4px;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: #dcdcde;
+	color: #50575e;
+	font-size: 11px;
+	font-weight: 600;
+	vertical-align: 1px;
+}
+
+.rolecoster-ref {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	width: 100%;
+	margin: 0;
+	padding: 12px 16px;
+	border: 0;
+	border-bottom: 1px solid #f0f0f1;
+	border-radius: 0;
+	background: #fff;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.rolecoster-ref:last-child {
+	border-bottom: 0;
+}
+
+.rolecoster-ref:hover {
+	background: #f6f9fc;
+}
+
+.rolecoster-ref:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: -2px;
+}
+
+.rolecoster-ref.is-active {
+	background: #f0f6fc;
+	box-shadow: inset 3px 0 0 #2271b1;
+}
+
+.rolecoster-ref__main {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.rolecoster-ref__head {
+	display: block;
+}
+
+.rolecoster-ref__head strong {
+	font-size: 14px;
+}
+
+.rolecoster-ref__head code {
+	margin-left: 6px;
+	padding: 1px 6px;
+	border-radius: 3px;
+	background: #f0f0f1;
+	font-size: 12px;
+}
+
+.rolecoster-ref__what {
+	display: -webkit-box;
+	margin-top: 3px;
+	overflow: hidden;
+	color: #50575e;
+	font-size: 13px;
+	line-height: 1.45;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+
+.rolecoster-ref__roles {
+	display: flex;
+	flex: 0 0 210px;
+	flex-wrap: wrap;
+	gap: 4px;
+	justify-content: flex-end;
+}
+
+.rolecoster-ref__nobody {
+	color: #a7aaad;
+	font-size: 12px;
+	font-style: italic;
+}
+
+a.rolecoster-chip-static {
+	color: #135e96;
+	text-decoration: none;
+}
+
+a.rolecoster-chip-static:hover {
+	background: #dfeaf5;
+}
+
+@media (max-width: 782px) {
+	.rolecoster-ref {
+		flex-wrap: wrap;
+	}
+
+	.rolecoster-ref__roles {
+		flex-basis: 100%;
+		justify-content: flex-start;
+		padding-left: 22px;
+	}
+}
+
+/* Narrow screens: the sidebar becomes a slide-in drawer. */
+@media (max-width: 1200px) {
+	.rolecoster-layout {
+		display: block;
+	}
+
+	.rolecoster-help {
+		position: fixed;
+		z-index: 9990;
+		top: 32px;
+		right: 0;
+		bottom: 0;
+		width: min(400px, 100%);
+		max-height: none;
+		border-width: 0 0 0 1px;
+		border-radius: 0;
+		box-shadow: -8px 0 24px rgba(0, 0, 0, 0.14);
+		visibility: hidden;
+		transform: translateX(100%);
+		transition: transform 0.2s, visibility 0.2s;
+	}
+
+	.rolecoster-help.is-open {
+		visibility: visible;
+		transform: none;
+	}
+
+	.rolecoster-help__close {
+		display: block;
+		position: sticky;
+		z-index: 1;
+		top: 8px;
+		float: right;
+		width: 32px;
+		height: 32px;
+		margin: 8px 8px 0 0;
+		border: 0;
+		border-radius: 50%;
+		background: #f0f0f1;
+		font-size: 20px;
+		line-height: 1;
+		cursor: pointer;
+	}
+}
+
+@media (max-width: 782px) {
+	.rolecoster-help {
+		top: 46px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rolecoster-gauge__needle,
+	.rolecoster-gauge__segment,
+	.rolecoster-help {
+		transition: none;
+	}
+}
+
+/* Monospace inputs: keep underscores in the placeholder from being clipped. */
+.rolecoster input.code {
+	line-height: 1.3;
+	padding-top: 2px;
+	padding-bottom: 6px;
+}
