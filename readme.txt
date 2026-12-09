@@ -69,7 +69,7 @@ Access to the pages listed in that rule ends. If the rule has "nothing else" tur
 
 = Made by IvanLabs =
 
-Role-Coster is free and built by Ivan Popov at [IvanLabs](https://ivanlabs.com/). If you need a tailored permission setup, a custom plugin or help with a WordPress project, get in touch.
+Role-Coster is free and built by Ivan Popov at [IvanLabs](https://ivanlabs.com/), an advisory practice for teams running revenue-critical web platforms: platform audits, and oversight of migrations and redesigns. More WordPress tools and field notes are at [ivanlabs.com/wordpress](https://ivanlabs.com/wordpress/).
 
 == Installation ==
 

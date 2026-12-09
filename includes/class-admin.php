@@ -1355,11 +1355,11 @@ class Admin {
 
 		echo '<section class="rolecoster-card rolecoster-card--about"><h2>' . esc_html__( 'About Role-Coster', 'role-coster' ) . '</h2>';
 		echo '<p>' . esc_html__( 'Role-Coster is free and built by Ivan Popov at IvanLabs. If it saved you time, a review on WordPress.org helps other people find it.', 'role-coster' ) . '</p>';
-		echo '<p>' . esc_html__( 'Need something this plugin does not do, such as a tailored permission setup, a custom plugin or help with a WordPress project? That is what IvanLabs does.', 'role-coster' ) . '</p>';
+		echo '<p>' . esc_html__( 'IvanLabs advises teams that run revenue-critical web platforms: platform audits, and oversight of migrations and redesigns so they do not cost search visibility or stability. More WordPress tools and field notes are collected on the IvanLabs site.', 'role-coster' ) . '</p>';
 		printf(
 			'<p><a class="button button-primary" href="%s" target="_blank" rel="noopener">%s</a> <a class="button" href="%s" target="_blank" rel="noopener">%s</a></p>',
 			esc_url( $this->ivanlabs_url( 'tools-tab' ) ),
-			esc_html__( 'Talk to IvanLabs', 'role-coster' ),
+			esc_html__( 'WordPress tools and notes from IvanLabs', 'role-coster' ),
 			esc_url( 'https://wordpress.org/support/plugin/role-coster/reviews/#new-post' ),
 			esc_html__( 'Leave a review', 'role-coster' )
 		);
@@ -1379,7 +1379,7 @@ class Admin {
 				'utm_medium'   => 'plugin',
 				'utm_campaign' => $placement,
 			),
-			'https://ivanlabs.com/'
+			'https://ivanlabs.com/wordpress/'
 		);
 	}
 
@@ -1392,7 +1392,7 @@ class Admin {
 	 */
 	public function row_meta( $links, $file ) {
 		if ( plugin_basename( PLUGIN_FILE ) === $file ) {
-			$links[] = '<a href="' . esc_url( $this->ivanlabs_url( 'plugins-screen' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Custom WordPress work by IvanLabs', 'role-coster' ) . '</a>';
+			$links[] = '<a href="' . esc_url( $this->ivanlabs_url( 'plugins-screen' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'More from IvanLabs', 'role-coster' ) . '</a>';
 		}
 
 		return $links;

@@ -115,4 +115,4 @@ GPL-2.0-or-later. See [LICENSE](LICENSE).
 
 ## Credits
 
-Built by Ivan Popov at [IvanLabs](https://ivanlabs.com/). Need a tailored permission setup, a custom plugin or help with a WordPress project? Get in touch.
+Built by Ivan Popov at [IvanLabs](https://ivanlabs.com/), an advisory practice for teams running revenue-critical web platforms: platform audits, and oversight of migrations and redesigns. More WordPress tools and field notes: [ivanlabs.com/wordpress](https://ivanlabs.com/wordpress/).
