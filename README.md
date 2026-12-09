@@ -107,7 +107,11 @@ python3 bin/build-zip.py
 
 ## Security
 
-If you find a security problem, please report it privately through the repository's **Security** tab rather than opening a public issue.
+If you find a security problem, please report it privately: see [SECURITY.md](SECURITY.md). Do not open a public issue.
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 

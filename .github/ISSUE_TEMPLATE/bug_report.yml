@@ -1,0 +1,49 @@
+name: Bug report
+description: Something does not work the way it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **If this is a security problem, stop here** and [report it privately](https://github.com/aimagician/role-coster/security/advisories/new) instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The role or user involved, the access rule if there is one, and what you clicked or ran.
+      placeholder: |
+        1. Rule: role:author, pages 42, "nothing else" on
+        2. Log in as an author
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: check
+    attributes:
+      label: Output of the check command, if it is about access
+      description: "`wp rolecoster check <user> <edit|publish|delete> <post-id>`"
+  - type: input
+    id: version
+    attributes:
+      label: Role-Coster version
+    validations:
+      required: true
+  - type: input
+    id: wordpress
+    attributes:
+      label: WordPress and PHP versions
+      placeholder: WordPress 7.2, PHP 8.3
+    validations:
+      required: true
+  - type: textarea
+    id: other
+    attributes:
+      label: Other plugins that touch roles, permissions or the editor
+      description: Membership, e-commerce, page builders and security plugins are the usual suspects.
