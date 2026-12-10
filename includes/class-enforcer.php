@@ -108,6 +108,7 @@ class Enforcer {
 		add_action( 'rest_api_init', array( $this, 'register_rest_guards' ), 99 );
 		add_action( 'xmlrpc_call', array( $this, 'guard_xmlrpc' ) );
 		add_filter( 'wp_insert_post_data', array( $this, 'guard_status' ), 10, 2 );
+		add_filter( 'wp_insert_post_data', array( $this, 'guard_author' ), 10, 2 );
 
 		// Keep the admin tidy for restricted users.
 		add_action( 'pre_get_posts', array( $this, 'filter_admin_list' ) );
@@ -209,15 +210,38 @@ class Enforcer {
 		// Not locked down and not on the list: WordPress decides, but it must not
 		// lean on a type-wide capability that only exists because of our grant.
 		$user = get_userdata( $user_id );
-		$mine = $this->type_caps( $user, $scope );
 
 		foreach ( $caps as $required ) {
-			if ( isset( $mine['grant'][ $required ] ) && empty( $user->allcaps[ $required ] ) ) {
+			if ( $this->granted_only( $user, $scope, $required ) ) {
 				return array( 'do_not_allow' );
 			}
 		}
 
 		return $caps;
+	}
+
+	/**
+	 * Whether a user holds a type-wide capability only because a rule granted it.
+	 *
+	 * Those grants exist so the admin screens and editor open for listed posts.
+	 * WordPress also checks the same capabilities directly when publishing or
+	 * changing a post's author, so anything that relies on them must first ask
+	 * whether the user's own roles would have allowed it.
+	 *
+	 * @param WP_User|false $user  User.
+	 * @param array         $scope Effective scope.
+	 * @param string        $cap   Primitive capability.
+	 * @return bool
+	 */
+	private function granted_only( $user, array $scope, $cap ) {
+		if ( ! $user instanceof WP_User ) {
+			return false;
+		}
+
+		$mine = $this->type_caps( $user, $scope );
+
+		// allcaps is built from the user's roles; the user_has_cap grant never lands in it.
+		return isset( $mine['grant'][ $cap ] ) && empty( $user->allcaps[ $cap ] );
 	}
 
 	/**
@@ -509,40 +533,103 @@ class Enforcer {
 	}
 
 	/**
-	 * Keep the published state of a listed post unchanged unless the rule
-	 * includes "publish".
+	 * Only let a post enter or leave a published state when the user may
+	 * publish it.
 	 *
-	 * WordPress only asks for the publish capability when a post moves towards
-	 * "published". Without this, an edit-only user could unpublish a page.
+	 * WordPress decides this with the type-wide publish capability, which a
+	 * rule with "publish" grants so the editor offers the button. Here the
+	 * decision is narrowed back to what the rule and the user's roles allow.
+	 * Leaving a published state is covered as well.
 	 *
 	 * @param array $data    Post data about to be written.
 	 * @param array $postarr Raw post data, including the ID on updates.
 	 * @return array
 	 */
 	public function guard_status( $data, $postarr ) {
-		$post_id = isset( $postarr['ID'] ) ? (int) $postarr['ID'] : 0;
 		$user_id = get_current_user_id();
+		$scope   = $user_id ? $this->scopes->for_user( $user_id ) : null;
 
-		if ( ! $post_id || ! $user_id ) {
+		if ( ! $scope || empty( $data['post_type'] ) || empty( $data['post_status'] ) ) {
 			return $data;
 		}
 
-		$scope = $this->scopes->for_user( $user_id );
-		$post  = get_post( $post_id );
+		$post_id = isset( $postarr['ID'] ) ? (int) $postarr['ID'] : 0;
+		$post    = $post_id ? get_post( $post_id ) : null;
+		$before  = $post ? $post->post_status : 'new';
 
-		if ( ! $scope || ! $post || $data['post_status'] === $post->post_status ) {
+		if ( $data['post_status'] === $before ) {
 			return $data;
 		}
 
-		$statuses = array( $data['post_status'], $post->post_status );
+		$statuses = array( $data['post_status'], $before );
 
 		// Trashing is the "delete" action's business; draft <-> pending is harmless.
 		if ( in_array( 'trash', $statuses, true ) || ! array_intersect( $statuses, array( 'publish', 'future', 'private' ) ) ) {
 			return $data;
 		}
 
-		if ( $this->scopes->covers( $scope, $post ) && ! current_user_can( 'publish_post', $post_id ) ) {
-			$data['post_status'] = $post->post_status;
+		if ( ! $this->may_publish( get_userdata( $user_id ), $scope, $post, $data['post_type'] ) ) {
+			// A new post goes to review, as WordPress does for contributors.
+			$data['post_status'] = $post ? $post->post_status : 'pending';
+		}
+
+		return $data;
+	}
+
+	/**
+	 * Whether a user may change the published state of a post.
+	 *
+	 * @param WP_User|false $user  User.
+	 * @param array         $scope Effective scope.
+	 * @param WP_Post|null  $post  Existing post, or null for a new one.
+	 * @param string        $type  Post type name.
+	 * @return bool
+	 */
+	private function may_publish( $user, array $scope, $post, $type ) {
+		if ( $post && $this->scopes->allows( $scope, $post, 'publish' ) ) {
+			return true;
+		}
+
+		$object = get_post_type_object( $type );
+
+		if ( ! $object || ! $user instanceof WP_User ) {
+			return true;
+		}
+
+		// Locked down: only a listed post whose rule includes "publish".
+		if ( $scope['lockdown'] && in_array( $type, $this->managed_types(), true ) ) {
+			return false;
+		}
+
+		// Otherwise the user's roles decide, without the help of our grant.
+		return ! $this->granted_only( $user, $scope, $object->cap->publish_posts );
+	}
+
+	/**
+	 * Keep a post's author unchanged when the user could only change it
+	 * because a rule granted "edit others' posts" for the post type.
+	 *
+	 * A rule lets someone work on a post; who wrote it stays as it was.
+	 *
+	 * @param array $data    Post data about to be written.
+	 * @param array $postarr Raw post data, including the ID on updates.
+	 * @return array
+	 */
+	public function guard_author( $data, $postarr ) {
+		$user_id = get_current_user_id();
+		$scope   = $user_id ? $this->scopes->for_user( $user_id ) : null;
+		$object  = $scope && ! empty( $data['post_type'] ) ? get_post_type_object( $data['post_type'] ) : null;
+
+		if ( ! $object || ! isset( $data['post_author'] ) ) {
+			return $data;
+		}
+
+		$post_id = isset( $postarr['ID'] ) ? (int) $postarr['ID'] : 0;
+		$post    = $post_id ? get_post( $post_id ) : null;
+		$keep    = $post ? (int) $post->post_author : $user_id;
+
+		if ( (int) $data['post_author'] !== $keep && $this->granted_only( get_userdata( $user_id ), $scope, $object->cap->edit_others_posts ) ) {
+			$data['post_author'] = $keep;
 		}
 
 		return $data;

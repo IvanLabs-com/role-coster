@@ -39,6 +39,33 @@ class Roles {
 	const RESERVED_CAPS = array( 'do_not_allow', 'exist' );
 
 	/**
+	 * Capability reference, for the names WordPress and post types use even
+	 * when no role holds them yet.
+	 *
+	 * @var Capabilities
+	 */
+	private $capabilities;
+
+	/**
+	 * Constructor.
+	 *
+	 * @param Capabilities $capabilities Capability reference.
+	 */
+	public function __construct( Capabilities $capabilities ) {
+		$this->capabilities = $capabilities;
+	}
+
+	/**
+	 * Every capability name in use or documented on this site: those any role
+	 * holds, plus WordPress's own and those of each registered post type.
+	 *
+	 * @return array<string, true> Capability name => true, for quick lookups.
+	 */
+	public function cap_names() {
+		return array_fill_keys( array_merge( $this->known_caps(), $this->capabilities->documented() ), true );
+	}
+
+	/**
 	 * All roles with their display name, capabilities and user count.
 	 *
 	 * @return array<string, array{slug: string, name: string, caps: string[], users: int, builtin: bool}>
@@ -120,6 +147,16 @@ class Roles {
 		if ( $this->exists( $slug ) ) {
 			/* translators: %s: role slug. */
 			return new WP_Error( 'rolecoster_role_exists', sprintf( __( 'The role "%s" already exists.', 'role-coster' ), $slug ) );
+		}
+
+		// WordPress merges a user's role slugs into their capabilities, so a role
+		// called "manage_options" would hand that capability to everyone in it.
+		if ( isset( $this->cap_names()[ $slug ] ) || in_array( $slug, self::RESERVED_CAPS, true ) ) {
+			return new WP_Error(
+				'rolecoster_role_is_cap',
+				/* translators: %s: role slug. */
+				sprintf( __( '"%s" is already the name of a capability. A role with that slug would give the capability to everyone in it, so choose another slug.', 'role-coster' ), $slug )
+			);
 		}
 
 		$caps = array( 'read' => true );
@@ -298,6 +335,18 @@ class Roles {
 		}
 
 		foreach ( $caps as $cap ) {
+			// WordPress counts a user's role slugs as capabilities too, so a
+			// capability called "administrator" would pass role checks in plugins.
+			if ( $this->exists( $cap ) ) {
+				return new WP_Error(
+					'rolecoster_cap_is_role',
+					/* translators: %s: capability name. */
+					sprintf( __( '"%s" is the name of a role. A capability with that name would make WordPress treat everyone who has it as holding that role.', 'role-coster' ), $cap )
+				);
+			}
+		}
+
+		foreach ( $caps as $cap ) {
 			$role->add_cap( $cap );
 		}
 
@@ -379,15 +428,28 @@ class Roles {
 	/**
 	 * Normalise and validate a list of capability names.
 	 *
+	 * A name that already exists on the site is kept exactly as it is, even if
+	 * it has capitals or spaces: some plugins register names like "NextGEN
+	 * Manage gallery", and rewriting those would make them impossible to remove.
+	 * Only genuinely new names are turned into lowercase keys.
+	 *
 	 * @param string[] $caps Raw capability names.
 	 * @return string[]|WP_Error
 	 */
 	private function clean_caps( array $caps ) {
 		$clean = array();
+		$known = $this->cap_names();
 
 		foreach ( $caps as $cap ) {
+			$raw = trim( (string) $cap );
+
+			if ( isset( $known[ $raw ] ) && ! in_array( $raw, self::RESERVED_CAPS, true ) ) {
+				$clean[] = $raw;
+				continue;
+			}
+
 			// "View Reports" becomes view_reports rather than viewreports.
-			$key = sanitize_key( preg_replace( '/\s+/', '_', trim( (string) $cap ) ) );
+			$key = sanitize_key( preg_replace( '/\s+/', '_', $raw ) );
 
 			if ( '' === $key ) {
 				continue;

@@ -1046,8 +1046,8 @@ class Admin {
 		$slug = sanitize_key( $this->field( 'role' ) );
 		$this->guard( 'rolecoster_save_role_' . $slug );
 
-		$caps = array_merge( $this->fields( 'caps' ), explode( ',', $this->field( 'new_caps' ) ) );
-		$caps = array_filter( array_map( 'sanitize_key', $caps ) );
+		// Names are normalised by Roles, which keeps existing ones such as "NextGEN Manage gallery" intact.
+		$caps = array_filter( array_map( 'trim', array_merge( $this->fields( 'caps' ), explode( ',', $this->field( 'new_caps' ) ) ) ) );
 
 		// Never let someone remove their own access to this screen.
 		if ( in_array( $slug, wp_get_current_user()->roles, true ) && ! in_array( self::capability(), $caps, true ) ) {

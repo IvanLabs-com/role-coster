@@ -139,7 +139,8 @@ class Portability {
 		foreach ( $roles as $slug => $role ) {
 			$slug = sanitize_key( $slug );
 			$name = isset( $role['name'] ) ? sanitize_text_field( $role['name'] ) : $slug;
-			$caps = isset( $role['capabilities'] ) && is_array( $role['capabilities'] ) ? array_map( 'sanitize_key', $role['capabilities'] ) : array();
+			// Names are normalised by Roles, which keeps those that already exist here intact.
+			$caps = isset( $role['capabilities'] ) && is_array( $role['capabilities'] ) ? array_map( 'sanitize_text_field', array_filter( $role['capabilities'], 'is_scalar' ) ) : array();
 
 			if ( '' === $slug ) {
 				continue;

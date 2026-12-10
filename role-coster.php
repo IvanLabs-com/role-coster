@@ -37,13 +37,14 @@ function services() {
 	static $services = null;
 
 	if ( null === $services ) {
-		$roles    = new Roles();
-		$scopes   = new Scopes();
-		$services = array(
+		$capabilities = new Capabilities();
+		$roles        = new Roles( $capabilities );
+		$scopes       = new Scopes();
+		$services     = array(
 			'roles'        => $roles,
 			'scopes'       => $scopes,
 			'enforcer'     => new Enforcer( $scopes ),
-			'capabilities' => new Capabilities(),
+			'capabilities' => $capabilities,
 			'portability'  => new Portability( $roles, $scopes ),
 		);
 	}
