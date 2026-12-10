@@ -103,6 +103,76 @@ class Admin {
 	}
 
 	/**
+	 * REST route the post picker searches with.
+	 *
+	 * WordPress's own /wp/v2/search only finds published content, while a rule
+	 * may well be prepared for a draft or a private page.
+	 */
+	public static function register_rest() {
+		register_rest_route(
+			'rolecoster/v1',
+			'/posts',
+			array(
+				'methods'             => \WP_REST_Server::READABLE,
+				'callback'            => array( __CLASS__, 'rest_search_posts' ),
+				'permission_callback' => static function () {
+					return current_user_can( self::capability() );
+				},
+				'args'                => array(
+					'search' => array(
+						'type'              => 'string',
+						'required'          => true,
+						'sanitize_callback' => 'sanitize_text_field',
+					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Find posts of every status except trash, by title, content or ID.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return array<int, array{id: int, title: string, subtype: string, status: string}>
+	 */
+	public static function rest_search_posts( $request ) {
+		$term  = trim( (string) $request['search'] );
+		$types = services()['enforcer']->managed_types();
+		$found = get_posts(
+			array(
+				'post_type'      => $types,
+				'post_status'    => 'any',
+				's'              => $term,
+				'posts_per_page' => 10,
+				'no_found_rows'  => true,
+			)
+		);
+
+		// A typed ID goes to the top of the list.
+		$by_id = ctype_digit( $term ) ? get_post( (int) $term ) : null;
+
+		if ( $by_id && in_array( $by_id->post_type, $types, true ) && 'trash' !== $by_id->post_status ) {
+			array_unshift( $found, $by_id );
+		}
+
+		$out = array();
+
+		foreach ( $found as $post ) {
+			$status = get_post_status_object( $post->post_status );
+
+			$out[ $post->ID ] = array(
+				'id'      => $post->ID,
+				// Shown with textContent, so entities must already be decoded.
+				'title'   => html_entity_decode( wp_strip_all_tags( get_the_title( $post ) ), ENT_QUOTES, get_bloginfo( 'charset' ) ),
+				'subtype' => $post->post_type,
+				'status'  => 'publish' === $post->post_status || ! $status ? '' : $status->label,
+			);
+		}
+
+		return array_values( $out );
+	}
+
+	/**
 	 * Register the menu entry.
 	 */
 	public function add_page() {
@@ -566,7 +636,8 @@ class Admin {
 		echo esc_html( sprintf( _n( 'Move its %s user to:', 'Move its %s users to:', $role['users'], 'role-coster' ), number_format_i18n( $role['users'] ) ) );
 		echo '</label> <select id="rolecoster-reassign" name="reassign">';
 		foreach ( $roles as $other ) {
-			if ( $other['slug'] !== $slug ) {
+			// Promoting a whole group to Administrator belongs on the Users screen, one person at a time.
+			if ( $other['slug'] !== $slug && 'administrator' !== $other['slug'] ) {
 				printf(
 					'<option value="%s" %s>%s</option>',
 					esc_attr( $other['slug'] ),

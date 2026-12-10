@@ -507,11 +507,14 @@ class Scopes {
 
 		$parents = $ids;
 
+		// Every type with an admin list. Not "any": that skips types hidden from search.
+		$types = array_values( array_diff( get_post_types( array( 'show_ui' => true ) ), array( 'attachment' ) ) );
+
 		// Walk down the page tree one level at a time; ten levels is plenty.
 		for ( $depth = 0; $depth < 10 && $parents; $depth++ ) {
 			$found = get_posts(
 				array(
-					'post_type'       => 'any',
+					'post_type'       => $types,
 					'post_status'     => 'any',
 					'post_parent__in' => $parents,
 					'fields'          => 'ids',

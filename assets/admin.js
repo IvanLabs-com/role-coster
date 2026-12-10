@@ -76,7 +76,7 @@
 
 			button.type = 'button';
 			button.className = 'button-link';
-			button.textContent = label + ' — ' + item.subtype;
+			button.textContent = label + ' — ' + item.subtype + ( item.status ? ' (' + item.status + ')' : '' );
 			button.disabled = isPicked( item.id );
 			button.addEventListener( 'click', function () {
 				addPicked( item.id, label );
@@ -96,13 +96,14 @@
 		var term = search.value.trim();
 		var request = ++lastRequest;
 
-		if ( term.length < 2 ) {
+		// Words need two letters; an ID such as 5 is fine on its own.
+		if ( term.length < 2 && ! /^\d+$/.test( term ) ) {
 			results.hidden = true;
 			return;
 		}
 
 		wp.apiFetch( {
-			path: '/wp/v2/search?type=post&per_page=10&search=' + encodeURIComponent( term ),
+			path: '/rolecoster/v1/posts?search=' + encodeURIComponent( term ),
 		} ).then( function ( items ) {
 			// Ignore answers that arrive after a newer search was started.
 			if ( request === lastRequest ) {

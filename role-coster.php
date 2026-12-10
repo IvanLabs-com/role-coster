@@ -60,6 +60,14 @@ function boot() {
 	$services['scopes']->register();
 	$services['enforcer']->register();
 
+	add_action(
+		'rest_api_init',
+		static function () {
+			require_once __DIR__ . '/includes/class-admin.php';
+			Admin::register_rest();
+		}
+	);
+
 	if ( is_admin() ) {
 		require_once __DIR__ . '/includes/class-admin.php';
 		( new Admin( $services['roles'], $services['scopes'], $services['capabilities'], $services['enforcer'], $services['portability'] ) )->register();
