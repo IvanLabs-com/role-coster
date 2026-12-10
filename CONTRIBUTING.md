@@ -4,7 +4,7 @@ Thanks for taking the time. Bug reports, ideas and pull requests are all welcome
 
 ## Reporting a bug or suggesting something
 
-Open an [issue](https://github.com/aimagician/role-coster/issues/new/choose). For bugs, the template asks for the details that make a problem reproducible.
+Open an [issue](https://github.com/IvanLabs-com/role-coster/issues/new/choose). For bugs, the template asks for the details that make a problem reproducible.
 
 **Security problems are different.** Please report them privately, as described in [SECURITY.md](SECURITY.md), not in a public issue.
 

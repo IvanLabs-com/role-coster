@@ -8,11 +8,11 @@ Role-Coster controls who can do what on a WordPress site, so security reports ar
 
 Report it privately through GitHub:
 
-1. Go to the [Security tab](https://github.com/aimagician/role-coster/security) of this repository.
+1. Go to the [Security tab](https://github.com/IvanLabs-com/role-coster/security) of this repository.
 2. Choose **Report a vulnerability**.
 3. Describe what you found.
 
-Only the maintainer can see the report. You can also open it directly: [new private report](https://github.com/aimagician/role-coster/security/advisories/new).
+Only the maintainer can see the report. You can also open it directly: [new private report](https://github.com/IvanLabs-com/role-coster/security/advisories/new).
 
 A good report includes:
 
