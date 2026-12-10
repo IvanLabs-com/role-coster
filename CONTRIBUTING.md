@@ -27,11 +27,19 @@ A few conventions the code follows:
 - PHP 7.4 and WordPress 6.2 are the minimum, so newer language features and functions are out.
 - Anything that changes who can do what should fail safe: when in doubt, deny.
 
+## Branches
+
+- **`main`** is the released plugin, the same code that is on WordPress.org. It changes only through a pull request whose checks have passed.
+- **`dev`** is where work in progress lives. Base your work on it and open your pull request against it.
+
+When a version is ready, the maintainer opens a pull request from `dev` to `main`, merges it once the checks are green, and tags the release.
+
 ## Pull requests
 
+- Open them against `dev`.
 - Keep each pull request to one change.
 - Say what it does and how you tested it.
-- Commits to `main` are signed, so pull requests are merged by the maintainer.
+- Both branches accept signed commits only, so pull requests are merged by the maintainer.
 
 ## Licence
 
