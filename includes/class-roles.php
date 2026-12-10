@@ -39,6 +39,22 @@ class Roles {
 	const RESERVED_CAPS = array( 'do_not_allow', 'exist' );
 
 	/**
+	 * Capabilities that act on the whole multisite network.
+	 */
+	const NETWORK_CAPS = array(
+		'create_sites',
+		'delete_sites',
+		'manage_network',
+		'manage_sites',
+		'manage_network_users',
+		'manage_network_plugins',
+		'manage_network_themes',
+		'manage_network_options',
+		'upgrade_network',
+		'setup_network',
+	);
+
+	/**
 	 * Capability reference, for the names WordPress and post types use even
 	 * when no role holds them yet.
 	 *
@@ -63,6 +79,84 @@ class Roles {
 	 */
 	public function cap_names() {
 		return array_fill_keys( array_merge( $this->known_caps(), $this->capabilities->documented() ), true );
+	}
+
+	/**
+	 * Which of the given capabilities the person making a change may not hand out.
+	 *
+	 * - On multisite, network capabilities belong to network administrators.
+	 * - A site administrator may hand out everything else.
+	 * - Someone given this screen through the rolecoster_manage_capability
+	 *   filter may only hand out capabilities their own roles hold.
+	 * - WP-CLI without --user runs as the server operator and is not limited.
+	 *   With --user it acts within that user's rights.
+	 *
+	 * @param string[] $caps Capability names.
+	 * @return string[] The ones that may not be handed out.
+	 */
+	public function ungrantable( array $caps ) {
+		$user = wp_get_current_user();
+
+		if ( defined( 'WP_CLI' ) && WP_CLI && ! $user->exists() ) {
+			return array();
+		}
+
+		$network    = is_multisite() && is_super_admin( $user->ID );
+		$site_admin = $network || user_can( $user, 'manage_options' );
+		$refused    = array();
+
+		foreach ( $caps as $cap ) {
+			if ( is_multisite() && in_array( $cap, self::NETWORK_CAPS, true ) ) {
+				$ok = $network;
+			} else {
+				// allcaps comes from the user's roles only, not from rules or filters.
+				$ok = $site_admin || ! empty( $user->allcaps[ $cap ] );
+			}
+
+			if ( ! $ok ) {
+				$refused[] = $cap;
+			}
+		}
+
+		return $refused;
+	}
+
+	/**
+	 * Refuse a change that would hand out capabilities the person may not give.
+	 *
+	 * @param string[] $caps Capability names being handed out.
+	 * @return WP_Error|null
+	 */
+	private function check_grant( array $caps ) {
+		$refused = $this->ungrantable( $caps );
+
+		if ( ! $refused ) {
+			return null;
+		}
+
+		return new WP_Error(
+			'rolecoster_cannot_grant',
+			/* translators: %s: comma-separated capability names. */
+			sprintf( __( 'You cannot hand out: %s. Only someone who has these capabilities can give them to a role.', 'role-coster' ), implode( ', ', $refused ) )
+		);
+	}
+
+	/**
+	 * Refuse changing a role that holds capabilities the person may not give,
+	 * so nobody can alter a role more powerful than their own.
+	 *
+	 * @param string $slug Role slug.
+	 * @return WP_Error|null
+	 */
+	private function check_role( $slug ) {
+		$role = get_role( $slug );
+
+		if ( ! $role || ! $this->ungrantable( array_keys( array_filter( $role->capabilities ) ) ) ) {
+			return null;
+		}
+
+		/* translators: %s: role slug. */
+		return new WP_Error( 'rolecoster_cannot_manage', sprintf( __( 'The role "%s" has capabilities you do not have, so you cannot change it.', 'role-coster' ), $slug ) );
 	}
 
 	/**
@@ -169,7 +263,12 @@ class Roles {
 				return new WP_Error( 'rolecoster_no_role', sprintf( __( 'The role "%s" does not exist.', 'role-coster' ), $clone ) );
 			}
 
-			$caps = $source->capabilities;
+			$caps    = $source->capabilities;
+			$refused = $this->check_grant( array_keys( array_filter( $caps ) ) );
+
+			if ( $refused ) {
+				return $refused;
+			}
 		}
 
 		if ( ! add_role( $slug, $name, $caps ) ) {
@@ -198,6 +297,12 @@ class Roles {
 
 		if ( '' === $name ) {
 			return new WP_Error( 'rolecoster_invalid_role', __( 'A role needs a name.', 'role-coster' ) );
+		}
+
+		$refused = $this->check_role( $slug );
+
+		if ( $refused ) {
+			return $refused;
 		}
 
 		// WordPress has no rename function; the name lives in the stored roles array.
@@ -230,6 +335,12 @@ class Roles {
 			return new WP_Error( 'rolecoster_not_builtin', __( 'Only the roles that come with WordPress can be reset. A custom role has no default to go back to.', 'role-coster' ) );
 		}
 
+		$refused = $this->check_role( $slug );
+
+		if ( $refused ) {
+			return $refused;
+		}
+
 		require_once ABSPATH . 'wp-admin/includes/schema.php';
 
 		$wp_roles = wp_roles();
@@ -239,17 +350,19 @@ class Roles {
 		populate_roles();
 
 		$rebuilt = wp_roles()->roles;
+		$result  = empty( $rebuilt[ $slug ] )
+			? new WP_Error( 'rolecoster_reset_failed', __( 'WordPress could not rebuild that role.', 'role-coster' ) )
+			: $this->check_grant( array_keys( array_filter( $rebuilt[ $slug ]['capabilities'] ) ) );
 
-		if ( empty( $rebuilt[ $slug ] ) ) {
-			return new WP_Error( 'rolecoster_reset_failed', __( 'WordPress could not rebuild that role.', 'role-coster' ) );
+		// Rebuilding touched every default role; on any problem, put them all back.
+		if ( ! $result ) {
+			$snapshot[ $slug ] = $rebuilt[ $slug ];
 		}
-
-		$snapshot[ $slug ] = $rebuilt[ $slug ];
 
 		update_option( $wp_roles->role_key, $snapshot );
 		$wp_roles->for_site();
 
-		return true;
+		return $result ? $result : true;
 	}
 
 	/**
@@ -282,6 +395,14 @@ class Roles {
 		if ( $reassign === $slug || ! $this->exists( $reassign ) ) {
 			/* translators: %s: role slug. */
 			return new WP_Error( 'rolecoster_bad_reassign', sprintf( __( 'Users cannot be moved to the role "%s".', 'role-coster' ), $reassign ) );
+		}
+
+		// Moving users into a role hands them its capabilities.
+		$refused = $this->check_role( $slug );
+		$refused = $refused ? $refused : $this->check_grant( array_keys( array_filter( get_role( $reassign )->capabilities ) ) );
+
+		if ( $refused ) {
+			return $refused;
 		}
 
 		$user_ids = get_users(
@@ -334,6 +455,13 @@ class Roles {
 			return $caps;
 		}
 
+		$refused = $this->check_role( $role->name );
+		$refused = $refused ? $refused : $this->check_grant( $caps );
+
+		if ( $refused ) {
+			return $refused;
+		}
+
 		foreach ( $caps as $cap ) {
 			// WordPress counts a user's role slugs as capabilities too, so a
 			// capability called "administrator" would pass role checks in plugins.
@@ -373,6 +501,12 @@ class Roles {
 
 		if ( is_wp_error( $caps ) ) {
 			return $caps;
+		}
+
+		$refused = $this->check_role( $slug );
+
+		if ( $refused ) {
+			return $refused;
 		}
 
 		if ( 'administrator' === $slug ) {
@@ -416,6 +550,15 @@ class Roles {
 		}
 
 		$current = array_keys( array_filter( $role->capabilities ) );
+
+		// Check the whole change first, so a refusal never leaves it half done.
+		$refused = $this->check_role( $role->name );
+		$refused = $refused ? $refused : $this->check_grant( array_diff( $caps, $current ) );
+
+		if ( $refused ) {
+			return $refused;
+		}
+
 		$removed = $this->remove_caps( $slug, array_values( array_diff( $current, $caps ) ) );
 
 		if ( is_wp_error( $removed ) ) {

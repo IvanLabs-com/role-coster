@@ -99,6 +99,12 @@ For the five roles that come with WordPress, open the role and choose "Reset to 
 
 Yes. Export on one site and import on the others, from the Tools tab or with `wp rolecoster export` and `wp rolecoster import`. Importing never deletes anything, and "Preview only" shows what would change first.
 
+= Who can use Role-Coster? =
+
+Anyone with the `manage_options` capability, which normally means site administrators. Developers can choose a different capability with the `rolecoster_manage_capability` filter. People who get the screen that way can only hand out capabilities their own role already has, cannot change a role that is more powerful than theirs, and cannot change rules that apply to themselves.
+
+On multisite, each site's administrators manage their own site's roles. Network capabilities, such as `manage_network_users`, can only be handed out by a network administrator.
+
 = Does the plugin contact any outside service? =
 
 No. Everything runs on your site. The only outside links are the ones you click yourself.

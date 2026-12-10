@@ -1100,13 +1100,18 @@ class Admin {
 		}
 
 		$lockdown = '' !== $this->field( 'lockdown' );
-		$me       = wp_get_current_user();
-		$is_me    = 'user:' . $me->ID === $subject || ( 0 === strpos( $subject, 'role:' ) && in_array( substr( $subject, 5 ), $me->roles, true ) );
+		$parsed   = $this->scopes->parse_subject( $subject );
+		$is_me    = ! is_wp_error( $parsed ) && $this->portability->applies_to( $parsed['key'], get_current_user_id() );
 		$back     = array( 'tab' => 'rules' );
 
-		if ( $lockdown && $is_me ) {
+		if ( is_wp_error( $parsed ) ) {
+			$result = $parsed;
+		} elseif ( $lockdown && $is_me ) {
 			$result = new WP_Error( 'rolecoster_self_lockout', __( 'That rule would apply to you and block your own access to the rest of the site.', 'role-coster' ) );
+		} elseif ( $is_me && ! current_user_can( 'manage_options' ) ) {
+			$result = new WP_Error( 'rolecoster_self_rule', __( 'That rule would apply to you. Ask a site administrator to change your own access.', 'role-coster' ) );
 		} else {
+			$subject = $parsed['key'];
 			$result = $this->scopes->set(
 				$subject,
 				array(

@@ -185,10 +185,19 @@ class Portability {
 
 			$lockdown = ! empty( $rule['lockdown'] );
 
-			if ( $lockdown && $this->applies_to( $subject, $protect_user_id ) ) {
-				/* translators: %s: rule subject, e.g. "role:editor". */
-				$report['warnings'][] = sprintf( __( 'Skipped the rule for %s: it would lock you out.', 'role-coster' ), $subject );
-				continue;
+			if ( $this->applies_to( $subject, $protect_user_id ) ) {
+				if ( $lockdown ) {
+					/* translators: %s: rule subject, e.g. "role:editor". */
+					$report['warnings'][] = sprintf( __( 'Skipped the rule for %s: it would lock you out.', 'role-coster' ), $subject );
+					continue;
+				}
+
+				// Only a site administrator may change rules that apply to themselves.
+				if ( ! user_can( $protect_user_id, 'manage_options' ) ) {
+					/* translators: %s: rule subject, e.g. "role:editor". */
+					$report['warnings'][] = sprintf( __( 'Skipped the rule for %s: it applies to you.', 'role-coster' ), $subject );
+					continue;
+				}
 			}
 
 			$post_ids = array();
@@ -345,7 +354,7 @@ class Portability {
 	 * @param int    $user_id User ID.
 	 * @return bool
 	 */
-	private function applies_to( $subject, $user_id ) {
+	public function applies_to( $subject, $user_id ) {
 		$user = $user_id ? get_userdata( $user_id ) : null;
 
 		if ( ! $user ) {

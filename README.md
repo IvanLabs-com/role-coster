@@ -81,6 +81,16 @@ Run any command with `--help` for details.
 - **Expiry ends access, not lockdown.** When a rule expires, its pages are no longer granted, but a lockdown stays in force until the rule is deleted. A temporary collaborator never gains wider access on the expiry date.
 - **Lockdown is about content.** It covers posts, pages and custom post types. It does not remove other things a role allows, such as managing categories or users.
 
+## Who can manage roles
+
+The screen needs `manage_options` by default. To hand it to another capability:
+
+```php
+add_filter( 'rolecoster_manage_capability', fn() => 'manage_roles' );
+```
+
+Someone who has the screen through this filter but is not a site administrator can only hand out capabilities their own roles hold, cannot change or delete a role more powerful than theirs, and cannot change rules that apply to themselves. On multisite, network capabilities (`manage_network_*`, `create_sites` and similar) can only be handed out by a network administrator. WP-CLI is not limited, since it runs with server access, unless you pass `--user`, in which case the command acts within that user's rights.
+
 ## Development
 
 There is no build step: the plugin is plain PHP, CSS and JavaScript.
