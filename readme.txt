@@ -4,7 +4,7 @@ Tags: user roles, capabilities, permissions, access control, role editor
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,6 +117,15 @@ No. Everything runs on your site. The only outside links are the ones you click 
 4. Roles at a glance, with a risk summary for each.
 
 == Changelog ==
+
+= 1.0.1 =
+* Rule editor: the page picker now finds drafts, scheduled and private items, and accepts an ID.
+* "Include child pages" now works for every content type that has an admin screen.
+* Role management can be handed to non-administrators more precisely with the `rolecoster_manage_capability` filter. See "Who can use Role-Coster?" in the FAQ.
+* Multisite: network capabilities are managed by network administrators.
+* Capability names registered by other plugins are kept exactly as they are.
+* Clearer messages when a role slug or capability name is not valid.
+* Administrator is no longer offered as the destination when moving users off a deleted role.
 
 = 1.0.0 =
 * First release: custom roles, capability guide and searchable reference, access rules with expiry dates, risk overview, access tester, export and import, role reset, WP-CLI commands.
