@@ -58,5 +58,6 @@ Anything that lets someone do more than their role and access rules allow, for e
 
 - Private vulnerability reporting, secret scanning with push protection, and Dependabot alerts are enabled.
 - Code scanning runs on every change.
-- The `main` branch and release tags cannot be force-pushed or deleted, and commits to `main` must be signed.
+- The `main` and `dev` branches and the release tags cannot be force-pushed or deleted, and both branches accept signed commits only.
+- `main` changes only through a pull request whose checks have passed.
 - Workflows run with read-only permissions and use actions pinned to exact commits.
