@@ -346,6 +346,10 @@ class Roles {
 		$wp_roles = wp_roles();
 		$snapshot = $wp_roles->roles;
 
+		// remove_role() switches the default role for new users to subscriber
+		// when it removes that role; the role comes straight back, so keep it.
+		$default_role = get_option( 'default_role' );
+
 		remove_role( $slug );
 		populate_roles();
 
@@ -361,6 +365,10 @@ class Roles {
 
 		update_option( $wp_roles->role_key, $snapshot );
 		$wp_roles->for_site();
+
+		if ( false !== $default_role ) {
+			update_option( 'default_role', $default_role );
+		}
 
 		return $result ? $result : true;
 	}

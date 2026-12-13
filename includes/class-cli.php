@@ -284,34 +284,18 @@ class CLI {
 	/**
 	 * Export all roles and access rules as JSON.
 	 *
-	 * ## OPTIONS
-	 *
-	 * [--file=<path>]
-	 * : Write to this file instead of printing to the screen.
+	 * The export is printed to standard output; redirect it to save a file.
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     $ wp rolecoster export --file=roles.json
 	 *     $ wp rolecoster export > roles.json
+	 *     $ wp rolecoster export | ssh other-host wp rolecoster import -
 	 *
 	 * @param array $args       Positional arguments.
 	 * @param array $assoc_args Flags.
 	 */
 	public function export( $args, $assoc_args ) {
-		$json = (string) wp_json_encode( $this->portability->export(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
-		$file = (string) Utils\get_flag_value( $assoc_args, 'file', '' );
-
-		if ( '' === $file ) {
-			WP_CLI::line( $json );
-			return;
-		}
-
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- command-line export to a path the operator chose.
-		if ( false === file_put_contents( $file, $json . "\n" ) ) {
-			WP_CLI::error( sprintf( 'Could not write to %s.', $file ) );
-		}
-
-		WP_CLI::success( sprintf( 'Exported to %s.', $file ) );
+		WP_CLI::line( (string) wp_json_encode( $this->portability->export(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) );
 	}
 
 	/**
