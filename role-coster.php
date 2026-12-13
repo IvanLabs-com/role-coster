@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name:       Role-Coster
- * Plugin URI:        https://ivanlabs.com/wordpress/
+ * Plugin URI:        https://ivanlabs.com/wordpress/role-coster/
  * Description:       Manage roles and capabilities, and limit a role or a single user to specific pages or posts. Works from the dashboard and from WP-CLI.
  * Version:           1.0.2
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Ivan Popov
- * Author URI:        https://ivanlabs.com
+ * Author URI:        https://ivanlabs.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       role-coster
