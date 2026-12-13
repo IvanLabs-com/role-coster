@@ -4,7 +4,7 @@ Tags: user roles, capabilities, permissions, access control, role editor
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,7 +48,7 @@ Temporary access for a freelancer:
 * `wp rolecoster rule list | get | set | allow | revoke | expire | delete`
 * `wp rolecoster check <user> <edit|publish|delete> <post-id>` - is it allowed, and why
 * `wp rolecoster audit [--strict]` - which roles hold risky capabilities; `--strict` fails a deployment check when a non-administrator role holds a critical one
-* `wp rolecoster export [--file=<path>]` and `wp rolecoster import <file> [--dry-run]`
+* `wp rolecoster export > roles.json` and `wp rolecoster import <file> [--dry-run]`
 
 Run any command with `--help` for details and examples.
 
@@ -117,6 +117,10 @@ No. Everything runs on your site. The only outside links are the ones you click 
 4. Roles at a glance, with a risk summary for each.
 
 == Changelog ==
+
+= 1.0.2 =
+* `wp rolecoster export` now prints to standard output only; redirect it to save a file (`wp rolecoster export > roles.json`). The `--file` option has been removed.
+* Resetting a role that is the default role for new users no longer changes that setting to Subscriber.
 
 = 1.0.1 =
 * Rule editor: the page picker now finds drafts, scheduled and private items, and accepts an ID.

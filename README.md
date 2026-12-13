@@ -59,7 +59,7 @@ wp rolecoster cap explain promote_users
 wp rolecoster audit --strict
 
 # Move the whole setup to another site.
-wp rolecoster export --file=roles.json
+wp rolecoster export > roles.json
 wp rolecoster import roles.json --dry-run
 ```
 
