@@ -16,6 +16,8 @@ WordPress roles are all-or-nothing: an Author can edit every post they wrote, an
 
 Role-Coster fixes both. It lets you give someone access to exactly the pages they need, and it explains every permission in plain language before you grant it.
 
+Full guide with screenshots: https://ivanlabs.com/wordpress/role-coster/
+
 = What you can do =
 
 * **Custom roles** - create your own roles, blank or as a copy of an existing one, with a name and slug you choose. Rename them, duplicate them, tick capabilities on and off, add your own custom capabilities, and delete them safely with users moved to another role.

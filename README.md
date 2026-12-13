@@ -2,6 +2,8 @@
   <img src=".wordpress-org/banner-1544x500.png" alt="Role-Coster: roles, capabilities and page-level access for WordPress" width="772">
 </p>
 
+<p align="center"><a href="https://ivanlabs.com/wordpress/role-coster/">Website and guide</a> · <a href="#wp-cli">WP-CLI</a> · <a href="#development">Development</a> · <a href="SECURITY.md">Security</a> · <a href="CONTRIBUTING.md">Contributing</a></p>
+
 # Role-Coster
 
 A WordPress plugin for managing roles and permissions that explains itself.
