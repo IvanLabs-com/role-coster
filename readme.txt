@@ -4,7 +4,7 @@ Tags: user roles, capabilities, permissions, access control, role editor
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,8 @@ Custom roles, a plain-language guide to every capability, and page-level access 
 WordPress roles are all-or-nothing: an Author can edit every post they wrote, an Editor can edit everything. And the capability names behind those roles, such as `unfiltered_html` or `promote_users`, tell you very little about what they actually unlock.
 
 Role-Coster fixes both. It lets you give someone access to exactly the pages they need, and it explains every permission in plain language before you grant it.
+
+Full guide with screenshots: https://ivanlabs.com/wordpress/role-coster/
 
 = What you can do =
 
@@ -117,6 +119,9 @@ No. Everything runs on your site. The only outside links are the ones you click 
 4. Roles at a glance, with a risk summary for each.
 
 == Changelog ==
+
+= 1.0.3 =
+* Resetting a role is now saved in a single step. Every other role stays exactly as it is while the reset runs.
 
 = 1.0.2 =
 * `wp rolecoster export` now prints to standard output only; redirect it to save a file (`wp rolecoster export > roles.json`). The `--file` option has been removed.
