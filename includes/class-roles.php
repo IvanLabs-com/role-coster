@@ -320,10 +320,9 @@ class Roles {
 	/**
 	 * Put a built-in role back to the capabilities WordPress ships with.
 	 *
-	 * WordPress can only rebuild all default roles at once, and doing so would
-	 * also hand back capabilities deliberately removed from the other built-in
-	 * roles. So every role is remembered first and only the requested one is
-	 * taken from the rebuilt set.
+	 * Only the requested role changes, and it changes in a single save: the
+	 * defaults are worked out first, then stored together with every other
+	 * role exactly as it was.
 	 *
 	 * @param string $slug Built-in role slug.
 	 * @return true|WP_Error
@@ -341,36 +340,58 @@ class Roles {
 			return $refused;
 		}
 
+		$default = $this->default_role( $slug );
+
+		if ( ! $default ) {
+			return new WP_Error( 'rolecoster_reset_failed', __( 'WordPress could not rebuild that role.', 'role-coster' ) );
+		}
+
+		$refused = $this->check_grant( array_keys( array_filter( $default['capabilities'] ) ) );
+
+		if ( $refused ) {
+			return $refused;
+		}
+
+		$wp_roles       = wp_roles();
+		$roles          = $wp_roles->roles;
+		$roles[ $slug ] = $default;
+
+		update_option( $wp_roles->role_key, $roles );
+		$wp_roles->for_site();
+
+		return true;
+	}
+
+	/**
+	 * The name and capabilities WordPress gives a built-in role on a new site.
+	 *
+	 * WordPress builds all of its default roles together, so they are built in
+	 * memory only, with saving switched off, and the requested one is read
+	 * from the result. The roles in use are put back before returning.
+	 *
+	 * @param string $slug Built-in role slug.
+	 * @return array|null Role as stored by WordPress (name, capabilities), or null.
+	 */
+	private function default_role( $slug ) {
 		require_once ABSPATH . 'wp-admin/includes/schema.php';
 
 		$wp_roles = wp_roles();
-		$snapshot = $wp_roles->roles;
+		$in_use   = array( $wp_roles->roles, $wp_roles->role_objects, $wp_roles->role_names, $wp_roles->use_db );
 
-		// remove_role() switches the default role for new users to subscriber
-		// when it removes that role; the role comes straight back, so keep it.
-		$default_role = get_option( 'default_role' );
+		$wp_roles->use_db       = false;
+		$wp_roles->roles        = array();
+		$wp_roles->role_objects = array();
+		$wp_roles->role_names   = array();
 
-		remove_role( $slug );
-		populate_roles();
+		try {
+			populate_roles();
 
-		$rebuilt = wp_roles()->roles;
-		$result  = empty( $rebuilt[ $slug ] )
-			? new WP_Error( 'rolecoster_reset_failed', __( 'WordPress could not rebuild that role.', 'role-coster' ) )
-			: $this->check_grant( array_keys( array_filter( $rebuilt[ $slug ]['capabilities'] ) ) );
-
-		// Rebuilding touched every default role; on any problem, put them all back.
-		if ( ! $result ) {
-			$snapshot[ $slug ] = $rebuilt[ $slug ];
+			$default = isset( $wp_roles->roles[ $slug ] ) ? $wp_roles->roles[ $slug ] : null;
+		} finally {
+			list( $wp_roles->roles, $wp_roles->role_objects, $wp_roles->role_names, $wp_roles->use_db ) = $in_use;
 		}
 
-		update_option( $wp_roles->role_key, $snapshot );
-		$wp_roles->for_site();
-
-		if ( false !== $default_role ) {
-			update_option( 'default_role', $default_role );
-		}
-
-		return $result ? $result : true;
+		return $default;
 	}
 
 	/**
