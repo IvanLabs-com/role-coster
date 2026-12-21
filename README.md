@@ -2,7 +2,7 @@
   <img src=".wordpress-org/banner-1544x500.png" alt="Role-Coster: roles, capabilities and page-level access for WordPress" width="772">
 </p>
 
-<p align="center"><a href="https://ivanlabs.com/wordpress/role-coster/">Website and guide</a> · <a href="#wp-cli">WP-CLI</a> · <a href="#development">Development</a> · <a href="SECURITY.md">Security</a> · <a href="CONTRIBUTING.md">Contributing</a></p>
+<p align="center"><a href="https://wordpress.org/plugins/role-coster/">Get it on WordPress.org</a> · <a href="https://ivanlabs.com/wordpress/role-coster/">Website and guide</a> · <a href="#wp-cli">WP-CLI</a> · <a href="#development">Development</a> · <a href="SECURITY.md">Security</a> · <a href="CONTRIBUTING.md">Contributing</a></p>
 
 # Role-Coster
 
@@ -38,7 +38,19 @@ Safety rails are built in: the Administrator role cannot be deleted, locked down
 
 ## Install
 
-Download the zip from the [latest release](../../releases/latest), then in WordPress go to **Plugins → Add New → Upload Plugin**. After activating, open **Users → Role-Coster**.
+Role-Coster is in the WordPress.org plugin directory: [wordpress.org/plugins/role-coster](https://wordpress.org/plugins/role-coster/).
+
+**From the dashboard:** go to **Plugins → Add New**, search for "Role-Coster", then install and activate it. Updates arrive the usual way after that.
+
+**With WP-CLI:**
+
+```bash
+wp plugin install role-coster --activate
+```
+
+**From a zip:** download it from the [latest release](../../releases/latest), then go to **Plugins → Add New → Upload Plugin**.
+
+After activating, open **Users → Role-Coster**.
 
 Requires WordPress 6.2 or later and PHP 7.4 or later.
 
@@ -124,6 +136,8 @@ If you find a security problem, please report it privately: see [SECURITY.md](SE
 ## Contributing
 
 Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+For questions about using the plugin, the [support forum on WordPress.org](https://wordpress.org/support/plugin/role-coster/) is the best place.
 
 ## Licence
 
